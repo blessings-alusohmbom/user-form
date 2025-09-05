@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Details Form </title>
+  <link rel="stylesheet" href="form.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="container" role="region" aria-labelledby="formTitle">
+      <header>
+        <div>
+          <h1 id="formTitle">User Details</h1>
+          <p>All fields required.</p>
+        </div>
+        <!-- Theme toggle -->
+        <div class="theme-toggle">
+          <span style="font-size:12px;color:var(--muted)">Light</span>
+          <button id="themeSwitch" class="switch lift" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <span class="thumb"></span>
+          </button>
+          <span style="font-size:12px;color:var(--muted)">Dark</span>
+        </div>
+      </header>
+
+      <form id="userForm" novalidate>
+        <div class="content">
+          <!-- Name -->
+          <div class="field" id="field-name">
+            <label for="name">
+              Name
+              <span class="tooltip" tabindex="0" aria-describedby="tip-name">i</span>
+              <div class="tooltip-content" id="tip-name">Enter your full name. Letters, spaces, apostrophes and hyphens are allowed.</div>
+            </label>
+            <div class="input">
+              <input id="name" name="name" type="text" placeholder="name" autocomplete="name" required />
+            </div>
+            <div class="error-text" id="error-name" aria-live="polite"></div>
+          </div>
+
+          <!-- Email -->
+          <div class="field" id="field-email">
+            <label for="email">
+              Email
+              <span class="tooltip" tabindex="0" aria-describedby="tip-email">i</span>
+              <div class="tooltip-content" id="tip-email">Use the format username@domain.com</div>
+            </label>
+            <div class="input">
+              <input id="email" name="email" type="text" placeholder="username@domain.com" autocomplete="email" required />
+            </div>
+            <div class="error-text" id="error-email" aria-live="polite"></div>
+          </div>
+
+          <!-- Country select -->
+          <div class="field" id="field-country">
+            <label for="country">
+              Country
+              <span class="tooltip" tabindex="0" aria-describedby="tip-country">i</span>
+              <div class="tooltip-content" id="tip-country">Choose your country to auto-fill the telephone country code.</div>
+            </label>
+            <select id="country" autocomplete="country" class="lift">
+              <option value="">Select your country</option>
+            </select>
+            <div class="error-text" id="error-country" aria-live="polite"></div>
+          </div>
+
+          <!-- Telephone -->
+          <div class="field" id="field-phone">
+            <label for="phone">
+              Telephone
+              <span class="tooltip" tabindex="0" aria-describedby="tip-phone">i</span>
+              <div class="tooltip-content" id="tip-phone">Digits only. Must begin with +country code and meet that country’s length.</div>
+            </label>
+            <div class="input">
+              <input id="phone" name="phone" type="text" placeholder="+1 415 555 1234" inputmode="numeric" autocomplete="tel" required />
+            </div>
+            <div class="error-text" id="error-phone" aria-live="polite"></div>
+          </div>
+
+          <!-- Location -->
+          <div class="field" id="field-location">
+            <label for="location">
+              Location
+              <span class="tooltip" tabindex="0" aria-describedby="tip-location">?</span>
+              <div class="tooltip-content" id="tip-location">
+                Format: street, city, state, country
+                Example: 123 Main St, Springfield, IL, USA
+              </div>
+            </label>
+            <div class="input">
+              <input id="location" name="location" type="text" placeholder="123 Main St, Springfield, IL, USA" autocomplete="address-line1" required />
+            </div>
+            <div class="error-text" id="error-location" aria-live="polite"></div>
+          </div>
+
+          <!-- Password -->
+          <div class="field" id="field-password">
+            <label for="password">
+              Password
+              <span class="tooltip" tabindex="0" aria-describedby="tip-password">i</span>
+              <div class="tooltip-content" id="tip-password">Minimum 12 characters including uppercase, lowercase, number, and special character.</div>
+            </label>
+            <div class="input">
+              <input id="password" name="password" type="password" placeholder="Enter a strong password" autocomplete="new-password" required />
+              <div class="affix">
+                <button class="btn secondary lift" id="togglePassword" type="button" aria-label="Toggle password visibility">Show</button>
+              </div>
+            </div>
+            <div class="strength" aria-live="polite" style="margin-top:4px">
+              <span class="strength-label" id="strengthLabel">weak</span>
+              <div class="bars" aria-hidden="true">
+                <div class="bar" id="bar1"></div>
+                <div class="bar" id="bar2"></div>
+                <div class="bar" id="bar3"></div>
+                <div class="bar" id="bar4"></div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:8px">
+              <button class="btn secondary lift" type="button" id="genPassword">Generate Password</button>
+            </div>
+            <div class="error-text" id="error-password" aria-live="polite"></div>
+          </div>
+
+          <!-- Actions -->
+          <div class="actions">
+            <button class="btn secondary lift" type="reset" id="resetBtn">Reset</button>
+            <button class="btn lift" type="submit">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Simple footer with links -->
+  <footer>
+    <span>&copy; <span id="year"></span> Your Company</span>
+    <span aria-hidden="true">•</span>
+    <a href="#" rel="nofollow">Privacy</a>
+    <span aria-hidden="true">•</span>
+    <a href="#" rel="nofollow">Terms</a>
+    <span aria-hidden="true">•</span>
+    <a href="#" rel="nofollow">Contact</a>
+  </footer>
+
+  <script src="form.js"> </script>
+</body>
+</html>
